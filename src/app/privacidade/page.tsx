@@ -31,17 +31,26 @@ const SECTIONS: LegalSection[] = [
         </p>
         <ul>
           <li>
-            <strong>Lista de espera:</strong> nome, e-mail e área de interesse,
-            informados por você no formulário de inscrição, junto com a data do
-            cadastro.
+            <strong>Conta de usuário:</strong> nome, e-mail, senha e áreas de
+            interesse. A senha nunca é guardada em texto puro, apenas como hash
+            criptográfico (bcrypt).
           </li>
           <li>
-            <strong>Conta de usuário (quando o login for lançado):</strong>{" "}
-            nome, e-mail e senha. A senha nunca é guardada em texto puro, apenas
-            como hash criptográfico (bcrypt).
+            <strong>Perfil (opcional):</strong> foto, profissão, cidade,
+            estado, texto de apresentação e links (LinkedIn, GitHub, site),
+            preenchidos por você quando quiser.
           </li>
           <li>
-            <strong>Endereço IP:</strong> usado no envio do formulário para
+            <strong>Progresso nos roadmaps:</strong> os tópicos que você marca
+            como concluídos.
+          </li>
+          <li>
+            <strong>Lista de espera (encerrada):</strong> nome, e-mail e área
+            de interesse de quem se inscreveu antes do lançamento, junto com a
+            data da inscrição.
+          </li>
+          <li>
+            <strong>Endereço IP:</strong> usado no envio do cadastro para
             limitar tentativas repetidas e impedir cadastros automatizados.
           </li>
           <li>
@@ -67,13 +76,15 @@ const SECTIONS: LegalSection[] = [
         </p>
         <ul>
           <li>
-            <strong>Nome, e-mail e área de interesse</strong> — registrar sua
+            <strong>Dados da lista de espera</strong> — registrar a sua
             inscrição, avisar sobre o lançamento e entender quais áreas mais
             interessam ao público. Base legal: <strong>consentimento</strong>{" "}
             (art. 7º, I), dado ao marcar o aceite no formulário.
           </li>
           <li>
-            <strong>Dados da conta</strong> — criar e autenticar o seu acesso.
+            <strong>Dados da conta, do perfil e do progresso</strong> — criar
+            e autenticar o seu acesso, salvar o seu avanço nas trilhas e
+            indicar conteúdos da sua região.
             Base legal: <strong>execução de contrato</strong> (art. 7º, V), ou
             seja, prestar o serviço que você solicitou.
           </li>
@@ -105,9 +116,8 @@ const SECTIONS: LegalSection[] = [
         </p>
         <ul>
           <li>
-            <strong>Cookies essenciais de autenticação:</strong> quando o login
-            estiver disponível, servirão para manter a sua sessão e proteger
-            contra requisições forjadas. Sem eles, o login não funciona.
+            <strong>Cookies essenciais de autenticação:</strong> mantêm a sua
+            sessão depois do login e protegem contra requisições forjadas. Sem eles, o login não funciona.
           </li>
           <li>
             <strong>Armazenamento local do navegador:</strong> guarda se você
@@ -240,7 +250,7 @@ export default function Privacidade() {
       intro={
         <p>
           Esta política explica quais dados pessoais a Bússola.dev coleta de
-          quem visita o site e entra na lista de espera, para que eles são
+          quem visita o site e cria uma conta, para que eles são
           usados, por quanto tempo ficam guardados e como você pode exercer os
           seus direitos.
         </p>

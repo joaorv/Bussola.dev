@@ -8,10 +8,8 @@ import { formatarLocal } from "@/lib/regioes";
 
 type Props = {
   conteudos: ConteudoPertoDeVoce[];
-  // Região do perfil; null = não informada (ou visitante).
+  // Região do perfil; null = não informada.
   local: string | null;
-  logado: boolean;
-  callbackUrl: string;
 };
 
 const dataCurta = new Intl.DateTimeFormat("pt-BR", {
@@ -29,7 +27,7 @@ export function ondeFica(item: ConteudoPertoDeVoce) {
 
 // Cursos, empresas, eventos e comunidades ligados à trilha, do mais perto da
 // pessoa (cidade) ao mais amplo (online/nacional).
-export function PertoDeVoce({ conteudos, local, logado, callbackUrl }: Props) {
+export function PertoDeVoce({ conteudos, local }: Props) {
   return (
     <section
       aria-labelledby="perto-title"
@@ -46,27 +44,13 @@ export function PertoDeVoce({ conteudos, local, logado, callbackUrl }: Props) {
 
         {!local && (
           <p className="mt-4 rounded-md border border-brand/30 bg-brand/5 px-4 py-3 text-sm text-foreground">
-            {logado ? (
-              <>
-                <Link
-                  href="/perfil/editar"
-                  className="font-medium text-brand underline underline-offset-2 hover:text-foreground"
-                >
-                  Informe sua cidade no perfil
-                </Link>{" "}
-                para ver também o que acontece perto de você.
-              </>
-            ) : (
-              <>
-                <Link
-                  href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`}
-                  className="font-medium text-brand underline underline-offset-2 hover:text-foreground"
-                >
-                  Entre na sua conta
-                </Link>{" "}
-                e informe sua cidade para ver o que acontece perto de você.
-              </>
-            )}
+            <Link
+              href="/perfil/editar"
+              className="font-medium text-brand underline underline-offset-2 hover:text-foreground"
+            >
+              Informe sua cidade no perfil
+            </Link>{" "}
+            para ver também o que acontece perto de você.
           </p>
         )}
 

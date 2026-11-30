@@ -32,7 +32,7 @@ function criarRatelimit(prefix: string, requisicoes: number, janela: Duration): 
   });
 }
 
-// Formulários públicos (lista de espera e cadastro), por IP.
+// Formulário público de cadastro, por IP.
 export const ratelimit = criarRatelimit("bussola:leads", 5, "1 m");
 
 // Edição do perfil, por usuário. Mais folgado: quem está logado salva o

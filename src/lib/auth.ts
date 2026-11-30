@@ -1,5 +1,6 @@
 import type { NextAuthOptions } from "next-auth";
 import { getServerSession } from "next-auth";
+import { redirect } from "next/navigation";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { compare } from "bcryptjs";
 import { z } from "zod";
@@ -91,4 +92,17 @@ export const authOptions: NextAuthOptions = {
 // Actions. Retorna null quando não há login.
 export function getSession() {
   return getServerSession(authOptions);
+}
+
+// Para as páginas que só quem tem conta acessa (ex.: roadmaps). Quem não está
+// logado vai para o login e volta para `callbackUrl` depois de entrar.
+// Retorna o id do usuário.
+export async function exigirLogin(callbackUrl: string): Promise<string> {
+  const userId = (await getSession())?.user?.id;
+
+  if (!userId) {
+    redirect(`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`);
+  }
+
+  return userId;
 }

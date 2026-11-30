@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { requireLeadAccess } from "@/lib/lead-access";
 import { countTopics, getRoadmaps } from "@/lib/roadmaps";
 import { ROADMAP_POR_AREA, roadmapIdsForAreas } from "@/lib/roadmap-areas";
-import { getSession } from "@/lib/auth";
+import { exigirLogin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 // Áreas de interesse atendidas por cada roadmap (ex.: "Frontend").
@@ -21,14 +20,12 @@ export const metadata: Metadata = {
 };
 
 export default async function RoadmapsPage() {
-  await requireLeadAccess("/roadmaps");
+  const userId = await exigirLogin("/roadmaps");
 
-  // Quem está logado vê primeiro as trilhas das áreas que marcou no perfil.
-  const userId = (await getSession())?.user?.id;
-  const areas = userId
-    ? ((await prisma.user.findUnique({ where: { id: userId }, select: { areasInteresse: true } }))
-        ?.areasInteresse ?? [])
-    : [];
+  // As trilhas das áreas que a pessoa marcou no perfil aparecem primeiro.
+  const areas =
+    (await prisma.user.findUnique({ where: { id: userId }, select: { areasInteresse: true } }))
+      ?.areasInteresse ?? [];
   const recomendadas = new Set(roadmapIdsForAreas(areas));
   const roadmaps = [...getRoadmaps()].sort(
     (a, b) => Number(recomendadas.has(b.id)) - Number(recomendadas.has(a.id))

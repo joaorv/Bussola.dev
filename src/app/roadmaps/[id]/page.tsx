@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireLeadAccess } from "@/lib/lead-access";
 import { LEVEL_LABELS, getRoadmaps, type TopicLevel } from "@/lib/roadmaps";
 import {
   NIVEL_PARA_LEVEL,
@@ -23,7 +22,7 @@ import {
 } from "@/components/roadmap/TrilhaProgresso";
 import { PertoDeVoce } from "@/components/regional/PertoDeVoce";
 import { ConteudoDaEtapa } from "@/components/regional/ConteudoDaEtapa";
-import { getSession } from "@/lib/auth";
+import { exigirLogin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { buscarConteudoPorEtapa, buscarConteudoRegional } from "@/lib/conteudo-regional";
 import { formatarLocal } from "@/lib/regioes";
@@ -51,16 +50,12 @@ export default async function RoadmapPage({
   params,
 }: PageProps<"/roadmaps/[id]">) {
   const { id } = await params;
-  await requireLeadAccess(`/roadmaps/${id}`);
+  const userId = await exigirLogin(`/roadmaps/${id}`);
 
-  // Quem tem conta marca o progresso; quem só fez o pré-cadastro vê a trilha
-  // sem os checks. Os dados são os mesmos de GET /api/roadmaps/[id]/etapas.
-  const userId = (await getSession())?.user?.id ?? null;
+  // Os dados são os mesmos de GET /api/roadmaps/[id]/etapas.
   const [trilha, regiao] = await Promise.all([
     carregarTrilha(id, userId),
-    userId
-      ? prisma.user.findUnique({ where: { id: userId }, select: { estado: true, cidade: true } })
-      : null,
+    prisma.user.findUnique({ where: { id: userId }, select: { estado: true, cidade: true } }),
   ]);
 
   if (!trilha) {
@@ -103,19 +98,7 @@ export default async function RoadmapPage({
             {trilha.etapas.length} etapas · {trilha.totalTopicos} tópicos
           </p>
 
-          {userId ? (
-            <ProgressoGeral topicIds={todosOsTopicos} />
-          ) : (
-            <p className="mt-6 text-sm text-white/70">
-              <Link
-                href={`/login?callbackUrl=${encodeURIComponent(`/roadmaps/${trilha.roadmapId}`)}`}
-                className="font-medium text-white underline underline-offset-2 hover:text-accent-hover"
-              >
-                Entre na sua conta
-              </Link>{" "}
-              para marcar os tópicos que já concluiu.
-            </p>
-          )}
+          <ProgressoGeral topicIds={todosOsTopicos} />
         </div>
       </section>
 
@@ -173,7 +156,7 @@ export default async function RoadmapPage({
                       </h3>
                       <div className="flex flex-wrap items-center gap-2">
                         <LevelBadge level={NIVEL_PARA_LEVEL[topico.nivel]} />
-                        {userId && <TopicoCheck topicId={topico.id} titulo={topico.titulo} />}
+                        <TopicoCheck topicId={topico.id} titulo={topico.titulo} />
                       </div>
                     </div>
                     <p className="mt-2 text-sm leading-6 text-(--color-ink-700)">
@@ -218,45 +201,39 @@ export default async function RoadmapPage({
                   <h2 className="text-2xl font-semibold tracking-tight text-foreground">
                     {etapa.nome}
                   </h2>
-                  {userId && <ContadorEtapa topicIds={idsDaEtapa(etapa)} />}
+                  <ContadorEtapa topicIds={idsDaEtapa(etapa)} />
                 </div>
 
-                {userId ? (
-                  <>
-                    <ChecklistEtapa
-                      etapaId={etapa.id}
-                      etapaNome={etapa.nome}
-                      topicos={etapa.topicos.map((t) => ({
-                        id: t.id,
-                        titulo: t.titulo,
-                        level: NIVEL_PARA_LEVEL[t.nivel],
-                      }))}
-                    />
-                    {/* descrições e recursos ficam recolhidos: o checklist já
-                        mostra os tópicos e dá para marcar por ele */}
-                    <details className="group mt-4">
-                      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-brand transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
-                        <svg
-                          viewBox="0 0 20 20"
-                          fill="currentColor"
-                          aria-hidden="true"
-                          className="h-4 w-4 transition-transform group-open:rotate-90"
-                        >
-                          <path
-                            fillRule="evenodd"
-                            d="M7.21 14.77a.75.75 0 01.02-1.06L11.17 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
-                            clipRule="evenodd"
-                          />
-                        </svg>
-                        <span className="group-open:hidden">Ver detalhes dos tópicos</span>
-                        <span className="hidden group-open:inline">Ocultar detalhes</span>
-                      </summary>
-                      {cards}
-                    </details>
-                  </>
-                ) : (
-                  <div className="mt-2">{cards}</div>
-                )}
+                <ChecklistEtapa
+                  etapaId={etapa.id}
+                  etapaNome={etapa.nome}
+                  topicos={etapa.topicos.map((t) => ({
+                    id: t.id,
+                    titulo: t.titulo,
+                    level: NIVEL_PARA_LEVEL[t.nivel],
+                  }))}
+                />
+                {/* descrições e recursos ficam recolhidos: o checklist já
+                    mostra os tópicos e dá para marcar por ele */}
+                <details className="group mt-4">
+                  <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-brand transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      className="h-4 w-4 transition-transform group-open:rotate-90"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M7.21 14.77a.75.75 0 01.02-1.06L11.17 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                    <span className="group-open:hidden">Ver detalhes dos tópicos</span>
+                    <span className="hidden group-open:inline">Ocultar detalhes</span>
+                  </summary>
+                  {cards}
+                </details>
 
                 <ConteudoDaEtapa
                   etapaNome={etapa.nome}
@@ -271,8 +248,6 @@ export default async function RoadmapPage({
       <PertoDeVoce
         conteudos={conteudosRegionais}
         local={estado ? formatarLocal(cidade, estado) : null}
-        logado={!!userId}
-        callbackUrl={`/roadmaps/${trilha.roadmapId}`}
       />
     </TrilhaProgressoProvider>
   );

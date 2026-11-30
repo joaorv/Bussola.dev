@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { CompassRose } from "./CompassRose";
-import { Countdown } from "./Countdown";
+
+const BOTAO_PRINCIPAL =
+  "inline-flex h-12 items-center justify-center rounded-md bg-accent px-7 text-base font-medium text-white shadow-lg shadow-accent/20 transition-colors hover:bg-accent-hover active:bg-accent-active";
 
 export function Hero({ logado }: { logado: boolean }) {
   return (
@@ -25,17 +27,25 @@ export function Hero({ logado }: { logado: boolean }) {
             de você.
           </p>
 
-          <Link
-            href={logado ? "/roadmaps" : "/cadastro"}
-            className="mt-10 inline-flex h-12 items-center justify-center rounded-md bg-accent px-7 text-base font-medium text-white shadow-lg shadow-accent/20 transition-colors hover:bg-accent-hover active:bg-accent-active"
-          >
-            {logado ? "Ver roadmaps" : "Criar minha conta"}
-          </Link>
-
-          <Countdown
-            label="Faltam para o lançamento"
-            className="mt-12"
-          />
+          <div className="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            {logado ? (
+              <Link href="/roadmaps" className={BOTAO_PRINCIPAL}>
+                Ver roadmaps
+              </Link>
+            ) : (
+              <>
+                <Link href="/cadastro" className={BOTAO_PRINCIPAL}>
+                  Criar minha conta
+                </Link>
+                <Link
+                  href="/login"
+                  className="inline-flex h-12 items-center justify-center rounded-md border border-white/25 px-7 text-base font-medium text-white transition-colors hover:border-white/50 hover:bg-white/10"
+                >
+                  Entrar
+                </Link>
+              </>
+            )}
+          </div>
         </div>
 
         <div className="relative flex min-w-0 justify-center lg:justify-end">

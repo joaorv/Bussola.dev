@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-// Chamada final da home (substitui o antigo formulário da lista de espera).
-// Quem já tem conta vai direto para os roadmaps.
+// Chamada final da home: cadastro ou login. Quem já tem conta vai direto para
+// os roadmaps.
 export function ComecarAgora({ logado }: { logado: boolean }) {
   return (
     <section

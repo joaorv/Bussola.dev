@@ -25,8 +25,7 @@ const SECTIONS: LegalSection[] = [
     title: "Aceitação dos termos",
     content: (
       <p>
-        Ao acessar o site ou entrar na lista de espera da Bússola.dev, você
-        declara que leu e concorda com estes Termos de Uso e com a{" "}
+        Ao acessar o site ou criar uma conta na Bússola.dev, você declara que leu e concorda com estes Termos de Uso e com a{" "}
         <Link href={PRIVACY_POLICY_HREF}>Política de Privacidade</Link>. Se não
         concordar, não utilize a plataforma.
       </p>
@@ -44,10 +43,10 @@ const SECTIONS: LegalSection[] = [
           região do usuário.
         </p>
         <p>
-          Trata-se de um projeto acadêmico em desenvolvimento. Hoje está
-          disponível a landing page com a lista de espera; recursos como conta
-          de usuário e trilhas serão lançados aos poucos e podem mudar ao
-          longo do tempo.
+          Trata-se de um projeto acadêmico em desenvolvimento. Hoje estão
+          disponíveis a conta de usuário, o perfil e os roadmaps com
+          acompanhamento de progresso; novos recursos serão lançados aos
+          poucos e podem mudar ao longo do tempo.
         </p>
       </>
     ),
@@ -179,7 +178,7 @@ export default function Termos() {
       intro={
         <p>
           Estes termos definem as regras para usar a Bússola.dev, incluindo o
-          site e a lista de espera. Leia com atenção antes de utilizar o
+          site e a conta de usuário. Leia com atenção antes de utilizar o
           serviço.
         </p>
       }

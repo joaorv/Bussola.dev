@@ -5,7 +5,7 @@ export const TERMS_OF_USE_HREF = "/termos";
 
 // Data da última revisão dos dois documentos (AAAA-MM-DD). Atualize sempre que
 // o texto de qualquer um deles mudar.
-export const LEGAL_LAST_UPDATED = "2026-10-19";
+export const LEGAL_LAST_UPDATED = "2026-11-30";
 
 // E-mail para pedidos sobre dados pessoais e dúvidas sobre os termos. Enquanto
 // for null, as páginas mostram um texto genérico no lugar do endereço.
