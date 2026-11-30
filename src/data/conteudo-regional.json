@@ -10,7 +10,14 @@
       "estado": null,
       "cidade": null,
       "gratuito": true,
-      "roadmaps": []
+      "roadmaps": [],
+      "etapas": [
+        "fs-fundamentos-web",
+        "be-linguagem",
+        "ad-programacao",
+        "fe-fundamentos",
+        "fe-javascript"
+      ]
     },
     {
       "id": "escola-virtual-fundacao-bradesco",
@@ -22,7 +29,13 @@
       "estado": null,
       "cidade": null,
       "gratuito": true,
-      "roadmaps": []
+      "roadmaps": [],
+      "etapas": [
+        "fs-fundamentos-web",
+        "be-banco-dados",
+        "ad-sql",
+        "db-fundamentos"
+      ]
     },
     {
       "id": "freecodecamp",
@@ -34,7 +47,18 @@
       "estado": null,
       "cidade": null,
       "gratuito": true,
-      "roadmaps": []
+      "roadmaps": [],
+      "etapas": [
+        "fs-fundamentos-web",
+        "fs-frontend-ui",
+        "fs-backend-apis",
+        "be-apis",
+        "ad-programacao",
+        "fe-fundamentos",
+        "fe-javascript",
+        "fe-frameworks",
+        "fe-ui-estilos"
+      ]
     },
     {
       "id": "kaggle-learn",
@@ -46,7 +70,14 @@
       "estado": null,
       "cidade": null,
       "gratuito": true,
-      "roadmaps": ["analista-de-dados"]
+      "roadmaps": [
+        "analista-de-dados"
+      ],
+      "etapas": [
+        "ad-sql",
+        "ad-programacao",
+        "ad-ml-projetos"
+      ]
     },
     {
       "id": "python-brasil",
@@ -58,7 +89,16 @@
       "estado": null,
       "cidade": null,
       "gratuito": true,
-      "roadmaps": ["analista-de-dados", "desenvolvedor-backend"]
+      "roadmaps": [
+        "analista-de-dados",
+        "desenvolvedor-backend"
+      ],
+      "etapas": [
+        "ad-programacao",
+        "be-linguagem",
+        "do-fundamentos",
+        "sg-fundamentos"
+      ]
     },
     {
       "id": "pyladies-brasil",
@@ -70,7 +110,16 @@
       "estado": null,
       "cidade": null,
       "gratuito": true,
-      "roadmaps": ["analista-de-dados", "desenvolvedor-backend"]
+      "roadmaps": [
+        "analista-de-dados",
+        "desenvolvedor-backend"
+      ],
+      "etapas": [
+        "ad-programacao",
+        "be-linguagem",
+        "do-fundamentos",
+        "sg-fundamentos"
+      ]
     },
     {
       "id": "google-developer-groups",
@@ -82,7 +131,8 @@
       "estado": null,
       "cidade": null,
       "gratuito": true,
-      "roadmaps": []
+      "roadmaps": [],
+      "etapas": []
     },
     {
       "id": "senai-sp",
@@ -94,7 +144,8 @@
       "estado": "SP",
       "cidade": null,
       "gratuito": null,
-      "roadmaps": []
+      "roadmaps": [],
+      "etapas": []
     },
     {
       "id": "centro-paula-souza",
@@ -106,7 +157,8 @@
       "estado": "SP",
       "cidade": null,
       "gratuito": true,
-      "roadmaps": []
+      "roadmaps": [],
+      "etapas": []
     },
     {
       "id": "fiap",
@@ -118,7 +170,8 @@
       "estado": "SP",
       "cidade": "São Paulo",
       "gratuito": false,
-      "roadmaps": []
+      "roadmaps": [],
+      "etapas": []
     },
     {
       "id": "ciandt",
@@ -130,7 +183,8 @@
       "estado": "SP",
       "cidade": "Campinas",
       "gratuito": null,
-      "roadmaps": []
+      "roadmaps": [],
+      "etapas": []
     },
     {
       "id": "nubank",
@@ -142,7 +196,11 @@
       "estado": "SP",
       "cidade": "São Paulo",
       "gratuito": null,
-      "roadmaps": ["analista-de-dados", "desenvolvedor-backend"]
+      "roadmaps": [
+        "analista-de-dados",
+        "desenvolvedor-backend"
+      ],
+      "etapas": []
     },
     {
       "id": "ifood",
@@ -154,7 +212,8 @@
       "estado": "SP",
       "cidade": "Osasco",
       "gratuito": null,
-      "roadmaps": []
+      "roadmaps": [],
+      "etapas": []
     },
     {
       "id": "campus-party-brasil",
@@ -166,7 +225,8 @@
       "estado": "SP",
       "cidade": "São Paulo",
       "gratuito": null,
-      "roadmaps": []
+      "roadmaps": [],
+      "etapas": []
     },
     {
       "id": "the-developers-conference",
@@ -178,7 +238,8 @@
       "estado": "SP",
       "cidade": "São Paulo",
       "gratuito": false,
-      "roadmaps": []
+      "roadmaps": [],
+      "etapas": []
     }
   ]
 }

@@ -1,7 +1,9 @@
 import type { Modalidade, TipoConteudoRegional } from "@/generated/prisma/client";
 import type { Prisma } from "@/generated/prisma/client";
+import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { normalizarCidade } from "@/lib/regioes";
+import { CIDADE_MAX } from "@/lib/perfil-validation";
+import { ehUF, normalizarCidade } from "@/lib/regioes";
 
 export const TIPO_LABELS: Record<TipoConteudoRegional, string> = {
   curso: "Curso",
@@ -41,6 +43,8 @@ export type FiltroConteudoRegional = {
   estado: string | null;
   cidade: string | null;
   roadmapId?: string;
+  // Só os itens ligados diretamente a esta etapa.
+  etapaId?: string;
   tipo?: TipoConteudoRegional;
   limite?: number;
 };
@@ -49,12 +53,14 @@ const ORDEM_ALCANCE = { cidade: 0, estado: 1, nacional: 2 } as const;
 
 // Conteúdo regional ativo para a pessoa: o da cidade dela primeiro, depois o
 // do estado e por fim o nacional. Sem estado, só o nacional. Com `roadmapId`,
-// só o que é dessa trilha ou serve para qualquer trilha. Eventos que já
+// só o que é dessa trilha (direto ou por uma etapa dela) ou serve para
+// qualquer trilha. Com `etapaId`, só o ligado àquela etapa. Eventos que já
 // terminaram ficam de fora.
 export async function buscarConteudoRegional({
   estado,
   cidade,
   roadmapId,
+  etapaId,
   tipo,
   limite = 12,
 }: FiltroConteudoRegional): Promise<ConteudoPertoDeVoce[]> {
@@ -63,8 +69,15 @@ export async function buscarConteudoRegional({
     { OR: estado ? [{ estado: null }, { estado }] : [{ estado: null }] },
   ];
   if (roadmapId) {
-    filtros.push({ OR: [{ roadmaps: { some: { id: roadmapId } } }, { roadmaps: { none: {} } }] });
+    filtros.push({
+      OR: [
+        { roadmaps: { some: { id: roadmapId } } },
+        { etapas: { some: { roadmapId } } },
+        { roadmaps: { none: {} }, etapas: { none: {} } },
+      ],
+    });
   }
+  if (etapaId) filtros.push({ etapas: { some: { id: etapaId } } });
   if (tipo) filtros.push({ tipo });
 
   const itens = await prisma.conteudoRegional.findMany({
@@ -109,4 +122,53 @@ export async function buscarConteudoRegional({
         a.titulo.localeCompare(b.titulo, "pt-BR")
     )
     .slice(0, limite);
+}
+
+export type Regiao = { estado: string | null; cidade: string | null };
+
+const LIMITE_MAX = 50;
+
+export type ParametrosRegionais =
+  | { ok: true; regiao: Regiao | null; tipo?: TipoConteudoRegional; limite: number }
+  | { ok: false; erro: string };
+
+// Lê e valida os parâmetros comuns das APIs de conteúdo regional:
+// estado, cidade, tipo e limite. `regiao` null = não veio na URL.
+export function lerParametrosRegionais(params: URLSearchParams): ParametrosRegionais {
+  const estado = params.get("estado")?.trim().toUpperCase() || null;
+  const cidade = params.get("cidade")?.trim() || null;
+  const tipo = params.get("tipo") || undefined;
+  const limite = params.has("limite") ? Number(params.get("limite")) : 12;
+
+  if (estado && !ehUF(estado)) return { ok: false, erro: "Estado inválido. Use a sigla da UF, ex.: SP." };
+  if (cidade && !estado) return { ok: false, erro: "Informe o estado junto com a cidade." };
+  if (cidade && cidade.length > CIDADE_MAX) return { ok: false, erro: "Cidade muito longa." };
+  if (tipo && !TIPOS.includes(tipo as TipoConteudoRegional)) {
+    return { ok: false, erro: `Tipo inválido. Use: ${TIPOS.join(", ")}.` };
+  }
+  if (!Number.isInteger(limite) || limite < 1 || limite > LIMITE_MAX) {
+    return { ok: false, erro: `O limite deve ser um número de 1 a ${LIMITE_MAX}.` };
+  }
+
+  return {
+    ok: true,
+    regiao: estado ? { estado, cidade } : null,
+    tipo: tipo as TipoConteudoRegional | undefined,
+    limite,
+  };
+}
+
+// Região a usar: a da URL, se veio; senão, a do perfil de quem está logado;
+// senão, nenhuma (só conteúdo nacional).
+export async function resolverRegiao(daUrl: Regiao | null): Promise<Regiao | null> {
+  if (daUrl) return daUrl;
+
+  const userId = (await getSession())?.user?.id;
+  if (!userId) return null;
+
+  const perfil = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { estado: true, cidade: true },
+  });
+  return perfil?.estado ? perfil : null;
 }

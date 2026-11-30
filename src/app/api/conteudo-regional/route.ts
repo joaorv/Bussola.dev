@@ -1,14 +1,9 @@
 import { NextResponse } from "next/server";
-import type { TipoConteudoRegional } from "@/generated/prisma/client";
-import { getSession } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
-import { buscarConteudoRegional, TIPOS } from "@/lib/conteudo-regional";
-import { CIDADE_MAX } from "@/lib/perfil-validation";
-import { ehUF } from "@/lib/regioes";
-
-const LIMITE_MAX = 50;
-
-const erro = (mensagem: string) => NextResponse.json({ error: mensagem }, { status: 400 });
+import {
+  buscarConteudoRegional,
+  lerParametrosRegionais,
+  resolverRegiao,
+} from "@/lib/conteudo-regional";
 
 // GET /api/conteudo-regional: cursos, empresas, eventos e comunidades perto da
 // pessoa, do mais próximo (cidade) ao mais amplo (nacional).
@@ -19,50 +14,24 @@ const erro = (mensagem: string) => NextResponse.json({ error: mensagem }, { stat
 //   roadmapId       só o que serve para essa trilha
 //   tipo            curso | empresa | evento | comunidade
 //   limite          1 a 50 (padrão 12)
+//
+// Por etapa: GET /api/roadmaps/[id]/etapas/[etapaId]/conteudo-regional.
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
-
-  const estadoParam = params.get("estado")?.trim().toUpperCase() || null;
-  const cidadeParam = params.get("cidade")?.trim() || null;
-  const roadmapId = params.get("roadmapId")?.trim() || undefined;
-  const tipo = params.get("tipo") || undefined;
-  const limite = params.has("limite") ? Number(params.get("limite")) : 12;
-
-  if (estadoParam && !ehUF(estadoParam)) return erro("Estado inválido. Use a sigla da UF, ex.: SP.");
-  if (cidadeParam && !estadoParam) return erro("Informe o estado junto com a cidade.");
-  if (cidadeParam && cidadeParam.length > CIDADE_MAX) return erro("Cidade muito longa.");
-  if (tipo && !TIPOS.includes(tipo as TipoConteudoRegional)) {
-    return erro(`Tipo inválido. Use: ${TIPOS.join(", ")}.`);
-  }
-  if (!Number.isInteger(limite) || limite < 1 || limite > LIMITE_MAX) {
-    return erro(`O limite deve ser um número de 1 a ${LIMITE_MAX}.`);
-  }
+  const lido = lerParametrosRegionais(params);
+  if (!lido.ok) return NextResponse.json({ error: lido.erro }, { status: 400 });
 
   try {
-    let local: { estado: string | null; cidade: string | null } = {
-      estado: estadoParam,
-      cidade: cidadeParam,
-    };
-
-    if (!estadoParam) {
-      const userId = (await getSession())?.user?.id;
-      if (userId) {
-        local =
-          (await prisma.user.findUnique({
-            where: { id: userId },
-            select: { estado: true, cidade: true },
-          })) ?? local;
-      }
-    }
-
+    const regiao = await resolverRegiao(lido.regiao);
     const conteudos = await buscarConteudoRegional({
-      ...local,
-      roadmapId,
-      tipo: tipo as TipoConteudoRegional | undefined,
-      limite,
+      estado: regiao?.estado ?? null,
+      cidade: regiao?.cidade ?? null,
+      roadmapId: params.get("roadmapId")?.trim() || undefined,
+      tipo: lido.tipo,
+      limite: lido.limite,
     });
 
-    return NextResponse.json({ local: local.estado ? local : null, conteudos });
+    return NextResponse.json({ local: regiao, conteudos });
   } catch (error) {
     console.error("Erro ao buscar conteúdo regional:", error);
     return NextResponse.json(

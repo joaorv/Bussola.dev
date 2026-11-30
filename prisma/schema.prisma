@@ -97,6 +97,8 @@ model Etapa {
   roadmap   Roadmap  @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
   topicos   Topico[]
 
+  conteudosRegionais ConteudoRegional[]
+
   @@index([roadmapId, ordem])
 }
 
@@ -151,8 +153,12 @@ model ConteudoRegional {
   // Esconde o item sem apagar (evento cancelado, empresa que fechou...).
   ativo Boolean @default(true)
 
-  // Trilhas relacionadas. Vazio = serve para qualquer trilha.
+  // Trilhas relacionadas. Sem trilhas e sem etapas = serve para qualquer trilha.
   roadmaps Roadmap[]
+
+  // Etapas em que o item ajuda diretamente (ex.: um curso de SQL na etapa de
+  // SQL). Ligar a uma etapa já vale como ligar à trilha dela.
+  etapas Etapa[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

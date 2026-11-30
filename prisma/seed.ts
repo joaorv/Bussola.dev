@@ -112,7 +112,10 @@ async function main() {
   });
   if (count > 0) console.log(`✓ ${count} roadmap(s) removido(s)`);
 
-  await semearConteudoRegional(new Set(roadmaps.map((r) => r.id)));
+  await semearConteudoRegional(
+    new Set(roadmaps.map((r) => r.id)),
+    new Set(roadmaps.flatMap((r) => r.categories.map((c) => c.id)))
+  );
 }
 
 type ConteudoRegionalJson = {
@@ -129,12 +132,13 @@ type ConteudoRegionalJson = {
   fimEm?: string | null;
   ativo?: boolean;
   roadmaps: string[];
+  etapas?: string[];
 };
 
 // Cria ou atualiza os itens do JSON (o id do JSON é o id no banco). Itens
 // cadastrados por fora do JSON não são tocados; para tirar um item do JSON do
 // ar, use "ativo": false em vez de apagá-lo do arquivo.
-async function semearConteudoRegional(roadmapIds: Set<string>) {
+async function semearConteudoRegional(roadmapIds: Set<string>, etapaIds: Set<string>) {
   const arquivo = join(__dirname, "..", "src", "data", "conteudo-regional.json");
   const { conteudos } = JSON.parse(readFileSync(arquivo, "utf-8")) as {
     conteudos: ConteudoRegionalJson[];
@@ -147,6 +151,8 @@ async function semearConteudoRegional(roadmapIds: Set<string>) {
     if (item.cidade && !item.estado) throw new Error(`${item.id}: cidade sem estado`);
     const desconhecido = item.roadmaps.find((id) => !roadmapIds.has(id));
     if (desconhecido) throw new Error(`${item.id}: roadmap "${desconhecido}" não existe`);
+    const etapaDesconhecida = (item.etapas ?? []).find((id) => !etapaIds.has(id));
+    if (etapaDesconhecida) throw new Error(`${item.id}: etapa "${etapaDesconhecida}" não existe`);
 
     const dados = {
       tipo: item.tipo,
@@ -162,11 +168,12 @@ async function semearConteudoRegional(roadmapIds: Set<string>) {
       ativo: item.ativo ?? true,
     };
     const roadmaps = item.roadmaps.map((id) => ({ id }));
+    const etapas = (item.etapas ?? []).map((id) => ({ id }));
 
     await prisma.conteudoRegional.upsert({
       where: { id: item.id },
-      create: { id: item.id, ...dados, roadmaps: { connect: roadmaps } },
-      update: { ...dados, roadmaps: { set: roadmaps } },
+      create: { id: item.id, ...dados, roadmaps: { connect: roadmaps }, etapas: { connect: etapas } },
+      update: { ...dados, roadmaps: { set: roadmaps }, etapas: { set: etapas } },
     });
   }
 
