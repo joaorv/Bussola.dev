@@ -22,9 +22,10 @@ import {
   TrilhaProgressoProvider,
 } from "@/components/roadmap/TrilhaProgresso";
 import { PertoDeVoce } from "@/components/regional/PertoDeVoce";
+import { ConteudoDaEtapa } from "@/components/regional/ConteudoDaEtapa";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { buscarConteudoRegional } from "@/lib/conteudo-regional";
+import { buscarConteudoPorEtapa, buscarConteudoRegional } from "@/lib/conteudo-regional";
 import { formatarLocal } from "@/lib/regioes";
 
 export function generateStaticParams() {
@@ -68,12 +69,10 @@ export default async function RoadmapPage({
 
   const estado = regiao?.estado ?? null;
   const cidade = regiao?.cidade ?? null;
-  const conteudosRegionais = await buscarConteudoRegional({
-    estado,
-    cidade,
-    roadmapId: trilha.roadmapId,
-    limite: 9,
-  });
+  const [conteudosRegionais, conteudoPorEtapa] = await Promise.all([
+    buscarConteudoRegional({ estado, cidade, roadmapId: trilha.roadmapId, limite: 9 }),
+    buscarConteudoPorEtapa({ roadmapId: trilha.roadmapId, estado, cidade }),
+  ]);
 
   const todosOsTopicos = trilha.etapas.flatMap(idsDaEtapa);
   const concluidos = trilha.etapas.flatMap((etapa) =>
@@ -258,6 +257,11 @@ export default async function RoadmapPage({
                 ) : (
                   <div className="mt-2">{cards}</div>
                 )}
+
+                <ConteudoDaEtapa
+                  etapaNome={etapa.nome}
+                  conteudos={conteudoPorEtapa[etapa.id] ?? []}
+                />
               </li>
             );
           })}

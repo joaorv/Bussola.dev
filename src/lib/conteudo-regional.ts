@@ -51,6 +51,62 @@ export type FiltroConteudoRegional = {
 
 const ORDEM_ALCANCE = { cidade: 0, estado: 1, nacional: 2 } as const;
 
+const CAMPOS = {
+  id: true,
+  tipo: true,
+  titulo: true,
+  descricao: true,
+  url: true,
+  modalidade: true,
+  estado: true,
+  cidade: true,
+  gratuito: true,
+  inicioEm: true,
+  fimEm: true,
+} satisfies Prisma.ConteudoRegionalSelect;
+
+// Filtros que valem para toda busca: eventos que já terminaram ficam de fora e
+// só entra o conteúdo nacional e o do estado da pessoa (sem estado, só o
+// nacional).
+function filtrosDaRegiao(estado: string | null): Prisma.ConteudoRegionalWhereInput[] {
+  return [
+    { OR: [{ fimEm: null }, { fimEm: { gte: new Date() } }] },
+    { OR: estado ? [{ estado: null }, { estado }] : [{ estado: null }] },
+  ];
+}
+
+type ItemDoBanco = Omit<ConteudoPertoDeVoce, "alcance">;
+
+// Marca o alcance de cada item e ordena do mais perto ao mais amplo: cidade,
+// estado (o que vale para o estado todo antes do que é de outra cidade) e
+// nacional. Empate: o evento mais próximo primeiro, depois o título.
+function ordenarPorProximidade<T extends ItemDoBanco>(
+  itens: T[],
+  cidade: string | null
+): (T & { alcance: Alcance })[] {
+  // A comparação de cidade é feita aqui, sem acento nem caixa, porque cada um
+  // digita de um jeito ("Sao Paulo", "são paulo").
+  const minhaCidade = cidade ? normalizarCidade(cidade) : null;
+  const alcanceDe = (item: T): Alcance => {
+    if (!item.estado) return "nacional";
+    if (item.cidade && minhaCidade && normalizarCidade(item.cidade) === minhaCidade) {
+      return "cidade";
+    }
+    return "estado";
+  };
+  const ordem = (item: T & { alcance: Alcance }) =>
+    ORDEM_ALCANCE[item.alcance] * 2 + (item.alcance === "estado" && item.cidade ? 1 : 0);
+
+  return itens
+    .map((item) => ({ ...item, alcance: alcanceDe(item) }))
+    .sort(
+      (a, b) =>
+        ordem(a) - ordem(b) ||
+        (a.inicioEm?.getTime() ?? Infinity) - (b.inicioEm?.getTime() ?? Infinity) ||
+        a.titulo.localeCompare(b.titulo, "pt-BR")
+    );
+}
+
 // Conteúdo regional ativo para a pessoa: o da cidade dela primeiro, depois o
 // do estado e por fim o nacional. Sem estado, só o nacional. Com `roadmapId`,
 // só o que é dessa trilha (direto ou por uma etapa dela) ou serve para
@@ -64,10 +120,7 @@ export async function buscarConteudoRegional({
   tipo,
   limite = 12,
 }: FiltroConteudoRegional): Promise<ConteudoPertoDeVoce[]> {
-  const filtros: Prisma.ConteudoRegionalWhereInput[] = [
-    { OR: [{ fimEm: null }, { fimEm: { gte: new Date() } }] },
-    { OR: estado ? [{ estado: null }, { estado }] : [{ estado: null }] },
-  ];
+  const filtros = filtrosDaRegiao(estado);
   if (roadmapId) {
     filtros.push({
       OR: [
@@ -82,46 +135,42 @@ export async function buscarConteudoRegional({
 
   const itens = await prisma.conteudoRegional.findMany({
     where: { ativo: true, AND: filtros },
-    select: {
-      id: true,
-      tipo: true,
-      titulo: true,
-      descricao: true,
-      url: true,
-      modalidade: true,
-      estado: true,
-      cidade: true,
-      gratuito: true,
-      inicioEm: true,
-      fimEm: true,
-    },
+    select: CAMPOS,
   });
 
-  // A comparação de cidade é feita aqui, sem acento nem caixa, porque cada um
-  // digita de um jeito ("Sao Paulo", "são paulo").
-  const minhaCidade = cidade ? normalizarCidade(cidade) : null;
-  const alcanceDe = (item: (typeof itens)[number]): Alcance => {
-    if (!item.estado) return "nacional";
-    if (item.cidade && minhaCidade && normalizarCidade(item.cidade) === minhaCidade) {
-      return "cidade";
+  return ordenarPorProximidade(itens, cidade).slice(0, limite);
+}
+
+// Conteúdo ligado a cada etapa de uma trilha (o que ajuda a estudar aquela
+// etapa), já filtrado e ordenado pela região da pessoa. Uma consulta só para
+// a trilha toda, em vez de uma por etapa. Etapas sem conteúdo não aparecem.
+export async function buscarConteudoPorEtapa({
+  roadmapId,
+  estado,
+  cidade,
+  limitePorEtapa = 4,
+}: {
+  roadmapId: string;
+  estado: string | null;
+  cidade: string | null;
+  limitePorEtapa?: number;
+}): Promise<Record<string, ConteudoPertoDeVoce[]>> {
+  const itens = await prisma.conteudoRegional.findMany({
+    where: {
+      ativo: true,
+      AND: [...filtrosDaRegiao(estado), { etapas: { some: { roadmapId } } }],
+    },
+    select: { ...CAMPOS, etapas: { where: { roadmapId }, select: { id: true } } },
+  });
+
+  const porEtapa: Record<string, ConteudoPertoDeVoce[]> = {};
+  for (const { etapas, ...item } of ordenarPorProximidade(itens, cidade)) {
+    for (const { id } of etapas) {
+      const lista = (porEtapa[id] ??= []);
+      if (lista.length < limitePorEtapa) lista.push(item);
     }
-    return "estado";
-  };
-
-  // Dentro do estado, o que vale para o estado todo vem antes do que é de
-  // outra cidade.
-  const ordem = (item: ConteudoPertoDeVoce) =>
-    ORDEM_ALCANCE[item.alcance] * 2 + (item.alcance === "estado" && item.cidade ? 1 : 0);
-
-  return itens
-    .map((item) => ({ ...item, alcance: alcanceDe(item) }))
-    .sort(
-      (a, b) =>
-        ordem(a) - ordem(b) ||
-        (a.inicioEm?.getTime() ?? Infinity) - (b.inicioEm?.getTime() ?? Infinity) ||
-        a.titulo.localeCompare(b.titulo, "pt-BR")
-    )
-    .slice(0, limite);
+  }
+  return porEtapa;
 }
 
 export type Regiao = { estado: string | null; cidade: string | null };

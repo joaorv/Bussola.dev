@@ -21,7 +21,8 @@ const dataCurta = new Intl.DateTimeFormat("pt-BR", {
   timeZone: "America/Sao_Paulo",
 });
 
-function onde(item: ConteudoPertoDeVoce) {
+// Onde o item acontece, para mostrar embaixo do título.
+export function ondeFica(item: ConteudoPertoDeVoce) {
   if (!item.estado) return item.modalidade === "online" ? "Online" : "Brasil";
   return item.cidade ? formatarLocal(item.cidade, item.estado) : `Estado de ${item.estado}`;
 }
@@ -96,7 +97,7 @@ export function PertoDeVoce({ conteudos, local, logado, callbackUrl }: Props) {
 
                 <h3 className="mt-3 text-base font-semibold text-foreground">{item.titulo}</h3>
                 <p className="mt-1 text-xs text-muted">
-                  {onde(item)}
+                  {ondeFica(item)}
                   {item.modalidade !== "online" && <> · {MODALIDADE_LABELS[item.modalidade]}</>}
                   {item.inicioEm && <> · {dataCurta.format(item.inicioEm)}</>}
                 </p>
