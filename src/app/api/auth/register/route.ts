@@ -27,7 +27,12 @@ export async function POST(request: Request) {
       );
     }
 
-    const body = await request.json();
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: "JSON inválido" }, { status: 400 });
+    }
 
     if (body?.website) {
       return NextResponse.json({ error: "Dados inválidos" }, { status: 400 });
