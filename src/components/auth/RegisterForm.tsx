@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { signIn } from "next-auth/react";
+import { getProviders, signIn } from "next-auth/react";
 import { emailSchema, nomeSchema } from "@/lib/lead-validation";
 import { SENHA_MAX, senhaSchema } from "@/lib/user-validation";
 import { safeCallbackUrl } from "@/lib/callback-url";
@@ -81,6 +81,10 @@ export function RegisterForm() {
     setErros({});
     setLoading(true);
 
+    // Depois que a conta é criada, o botão fica travado até a próxima página
+    // abrir: um segundo envio responderia "e-mail já cadastrado".
+    let contaCriada = false;
+
     try {
       const res = await fetch("/api/auth/register", {
         method: "POST",
@@ -95,15 +99,26 @@ export function RegisterForm() {
       });
 
       if (res.status === 201) {
-        // Conta criada: já faz o login para a pessoa não digitar tudo de novo.
-        const login = await signIn("credentials", {
-          email: form.email.trim(),
-          password: form.password,
-          redirect: false,
-          callbackUrl,
-        });
+        contaCriada = true;
 
-        if (login?.error) {
+        // Conta criada: já faz o login para a pessoa não digitar tudo de novo.
+        // Se o login automático falhar, ela entra pela tela de login. O
+        // getProviders vem antes porque, com a autenticação fora do ar, o
+        // signIn levaria para /api/auth/error em vez de devolver o erro.
+        const login = await getProviders()
+          .then((providers) =>
+            providers
+              ? signIn("credentials", {
+                  email: form.email.trim(),
+                  password: form.password,
+                  redirect: false,
+                  callbackUrl,
+                })
+              : undefined
+          )
+          .catch(() => undefined);
+
+        if (!login?.ok || login.error) {
           router.push(`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`);
           return;
         }
@@ -114,7 +129,7 @@ export function RegisterForm() {
       }
 
       if (res.status === 409) {
-        setErros({ email: "Este e-mail já está cadastrado." });
+        setErros({ email: "Este e-mail já tem uma conta. Use \"Entrar\", no fim do formulário." });
         document.getElementById("email")?.focus();
         return;
       }
@@ -142,7 +157,7 @@ export function RegisterForm() {
     } catch {
       setErroGeral("Erro de conexão. Tente novamente.");
     } finally {
-      setLoading(false);
+      if (!contaCriada) setLoading(false);
     }
   }
 
