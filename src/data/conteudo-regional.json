@@ -34,7 +34,8 @@
         "fs-fundamentos-web",
         "be-banco-dados",
         "ad-sql",
-        "db-fundamentos"
+        "db-fundamentos",
+        "ad-fundamentos"
       ]
     },
     {
@@ -76,7 +77,8 @@
       "etapas": [
         "ad-sql",
         "ad-programacao",
-        "ad-ml-projetos"
+        "ad-ml-projetos",
+        "ad-fundamentos"
       ]
     },
     {
@@ -240,6 +242,727 @@
       "gratuito": false,
       "roadmaps": [],
       "etapas": []
+    },
+    {
+      "id": "dio",
+      "tipo": "curso",
+      "titulo": "DIO",
+      "descricao": "Bootcamps e cursos de tecnologia em português, muitos gratuitos e patrocinados por empresas, com projetos práticos para o portfólio.",
+      "url": "https://www.dio.me",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": null,
+      "roadmaps": [],
+      "etapas": [
+        "fs-backend-apis",
+        "be-linguagem",
+        "be-apis",
+        "fe-javascript",
+        "fe-frameworks",
+        "mb-multiplataforma",
+        "do-cloud",
+        "ad-programacao"
+      ]
+    },
+    {
+      "id": "alura",
+      "tipo": "curso",
+      "titulo": "Alura",
+      "descricao": "Plataforma brasileira de cursos por assinatura em programação, front-end, mobile, dados, DevOps e segurança.",
+      "url": "https://www.alura.com.br",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": false,
+      "roadmaps": [],
+      "etapas": [
+        "fe-frameworks",
+        "mb-multiplataforma",
+        "do-containers",
+        "db-sql-avancado",
+        "ad-bi",
+        "sg-fundamentos"
+      ]
+    },
+    {
+      "id": "rocketseat",
+      "tipo": "curso",
+      "titulo": "Rocketseat",
+      "descricao": "Formações em desenvolvimento web e mobile com React, Node.js e React Native, com conteúdo gratuito e planos pagos.",
+      "url": "https://www.rocketseat.com.br",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": null,
+      "roadmaps": [],
+      "etapas": [
+        "fs-frontend-ui",
+        "fs-backend-apis",
+        "fe-frameworks",
+        "be-apis",
+        "mb-multiplataforma"
+      ]
+    },
+    {
+      "id": "the-odin-project",
+      "tipo": "curso",
+      "titulo": "The Odin Project",
+      "descricao": "Currículo gratuito e de código aberto de desenvolvimento web full stack, com projetos do começo ao fim (em inglês).",
+      "url": "https://www.theodinproject.com",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": true,
+      "roadmaps": [],
+      "etapas": [
+        "fs-fundamentos-web",
+        "fs-frontend-ui",
+        "fs-backend-apis",
+        "fs-banco-orm",
+        "fe-fundamentos",
+        "fe-javascript",
+        "fe-qualidade"
+      ]
+    },
+    {
+      "id": "mdn-web-docs",
+      "tipo": "curso",
+      "titulo": "MDN Web Docs",
+      "descricao": "Referência e guias de aprendizado de HTML, CSS, JavaScript e APIs do navegador, mantidos pela Mozilla e pela comunidade.",
+      "url": "https://developer.mozilla.org/pt-BR/",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": true,
+      "roadmaps": [],
+      "etapas": [
+        "fs-fundamentos-web",
+        "fs-frontend-ui",
+        "fe-fundamentos",
+        "fe-javascript",
+        "fe-ui-estilos"
+      ]
+    },
+    {
+      "id": "web-dev",
+      "tipo": "curso",
+      "titulo": "web.dev",
+      "descricao": "Guias e cursos gratuitos do Google sobre performance, acessibilidade e boas práticas para sites modernos (em inglês).",
+      "url": "https://web.dev",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": true,
+      "roadmaps": [],
+      "etapas": [
+        "fe-ui-estilos",
+        "fe-qualidade",
+        "fe-build-deploy"
+      ]
+    },
+    {
+      "id": "android-developers",
+      "tipo": "curso",
+      "titulo": "Android Developers",
+      "descricao": "Cursos e codelabs oficiais e gratuitos do Google para criar e publicar apps Android com Kotlin e Jetpack Compose.",
+      "url": "https://developer.android.com/courses",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": true,
+      "roadmaps": [],
+      "etapas": [
+        "mb-fundamentos",
+        "mb-nativo",
+        "mb-dados-apis",
+        "mb-recursos-dispositivo",
+        "mb-qualidade-publicacao"
+      ]
+    },
+    {
+      "id": "swiftui-tutorials",
+      "tipo": "curso",
+      "titulo": "Tutoriais de SwiftUI (Apple)",
+      "descricao": "Tutoriais oficiais e gratuitos da Apple para criar apps iOS com Swift e SwiftUI, passo a passo (em inglês).",
+      "url": "https://developer.apple.com/tutorials/swiftui",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": true,
+      "roadmaps": [],
+      "etapas": [
+        "mb-nativo",
+        "mb-recursos-dispositivo"
+      ]
+    },
+    {
+      "id": "flutter-docs",
+      "tipo": "curso",
+      "titulo": "Documentação do Flutter",
+      "descricao": "Documentação oficial, codelabs e exemplos gratuitos do Flutter, framework do Google para apps multiplataforma (em inglês).",
+      "url": "https://docs.flutter.dev",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": true,
+      "roadmaps": [],
+      "etapas": [
+        "mb-fundamentos",
+        "mb-multiplataforma",
+        "mb-dados-apis",
+        "mb-qualidade-publicacao"
+      ]
+    },
+    {
+      "id": "postgresql-docs",
+      "tipo": "curso",
+      "titulo": "Documentação do PostgreSQL",
+      "descricao": "Manual oficial do PostgreSQL, com tutorial introdutório, referência de SQL e guias de performance e administração (em inglês).",
+      "url": "https://www.postgresql.org/docs/",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": true,
+      "roadmaps": [],
+      "etapas": [
+        "fs-banco-orm",
+        "be-banco-dados",
+        "db-sql-avancado",
+        "db-sgbds",
+        "db-performance",
+        "db-operacao"
+      ]
+    },
+    {
+      "id": "mongodb-university",
+      "tipo": "curso",
+      "titulo": "MongoDB University",
+      "descricao": "Cursos oficiais e gratuitos de MongoDB, da modelagem de documentos à administração, com certificações pagas.",
+      "url": "https://learn.mongodb.com",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": true,
+      "roadmaps": [],
+      "etapas": [
+        "db-nosql-nuvem",
+        "be-banco-dados"
+      ]
+    },
+    {
+      "id": "microsoft-learn",
+      "tipo": "curso",
+      "titulo": "Microsoft Learn",
+      "descricao": "Trilhas gratuitas em português de Azure, .NET, SQL Server, Power BI, GitHub e segurança, com preparação para certificações.",
+      "url": "https://learn.microsoft.com/pt-br/training/",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": true,
+      "roadmaps": [],
+      "etapas": [
+        "be-linguagem",
+        "do-ci-cd",
+        "do-cloud",
+        "db-sgbds",
+        "db-nosql-nuvem",
+        "ad-bi",
+        "sg-governanca"
+      ]
+    },
+    {
+      "id": "aws-skill-builder",
+      "tipo": "curso",
+      "titulo": "AWS Skill Builder",
+      "descricao": "Centenas de cursos gratuitos da AWS sobre nuvem, do Cloud Practitioner a DevOps, dados e segurança, além de um plano pago.",
+      "url": "https://skillbuilder.aws",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": null,
+      "roadmaps": [],
+      "etapas": [
+        "fs-deploy-infra",
+        "be-devops",
+        "do-cloud",
+        "do-iac",
+        "db-nosql-nuvem"
+      ]
+    },
+    {
+      "id": "google-cloud-skills-boost",
+      "tipo": "curso",
+      "titulo": "Google Cloud Skills Boost",
+      "descricao": "Cursos e laboratórios práticos de Google Cloud, Kubernetes, dados e IA, com parte do conteúdo gratuita.",
+      "url": "https://www.cloudskillsboost.google",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": null,
+      "roadmaps": [],
+      "etapas": [
+        "do-containers",
+        "do-cloud",
+        "db-nosql-nuvem",
+        "ad-ml-projetos"
+      ]
+    },
+    {
+      "id": "docker-docs",
+      "tipo": "curso",
+      "titulo": "Docker: primeiros passos",
+      "descricao": "Guia oficial e gratuito para começar com Docker: imagens, containers, volumes e Docker Compose (em inglês).",
+      "url": "https://docs.docker.com/get-started/",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": true,
+      "roadmaps": [],
+      "etapas": [
+        "fs-deploy-infra",
+        "be-devops",
+        "do-containers"
+      ]
+    },
+    {
+      "id": "kubernetes-tutoriais",
+      "tipo": "curso",
+      "titulo": "Tutoriais do Kubernetes",
+      "descricao": "Tutoriais oficiais do Kubernetes, com parte do conteúdo traduzida para português, para colocar aplicações em clusters.",
+      "url": "https://kubernetes.io/pt-br/docs/tutorials/",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": true,
+      "roadmaps": [],
+      "etapas": [
+        "do-containers",
+        "do-observabilidade"
+      ]
+    },
+    {
+      "id": "terraform-tutoriais",
+      "tipo": "curso",
+      "titulo": "Tutoriais de Terraform (HashiCorp)",
+      "descricao": "Tutoriais oficiais e gratuitos de Terraform para criar, versionar e destruir infraestrutura como código (em inglês).",
+      "url": "https://developer.hashicorp.com/terraform/tutorials",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": true,
+      "roadmaps": [],
+      "etapas": [
+        "do-iac",
+        "fs-deploy-infra"
+      ]
+    },
+    {
+      "id": "cisco-networking-academy",
+      "tipo": "curso",
+      "titulo": "Cisco Networking Academy",
+      "descricao": "Cursos gratuitos de redes, cibersegurança e Linux, vários em português, com certificado de conclusão.",
+      "url": "https://www.netacad.com",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": true,
+      "roadmaps": [],
+      "etapas": [
+        "be-redes",
+        "do-fundamentos",
+        "sg-fundamentos",
+        "sg-redes",
+        "sg-defensiva"
+      ]
+    },
+    {
+      "id": "tryhackme",
+      "tipo": "curso",
+      "titulo": "TryHackMe",
+      "descricao": "Laboratórios de segurança direto no navegador, de fundamentos a pentest e defesa, com salas gratuitas e plano pago (em inglês).",
+      "url": "https://tryhackme.com",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": null,
+      "roadmaps": [],
+      "etapas": [
+        "sg-fundamentos",
+        "sg-redes",
+        "sg-aplicacoes",
+        "sg-defensiva",
+        "sg-ofensiva"
+      ]
+    },
+    {
+      "id": "web-security-academy",
+      "tipo": "curso",
+      "titulo": "Web Security Academy (PortSwigger)",
+      "descricao": "Curso gratuito de segurança de aplicações web, com laboratórios de falhas como SQL injection, XSS e autenticação (em inglês).",
+      "url": "https://portswigger.net/web-security",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": true,
+      "roadmaps": [],
+      "etapas": [
+        "fs-integracao-auth",
+        "be-seguranca",
+        "sg-aplicacoes",
+        "sg-ofensiva"
+      ]
+    },
+    {
+      "id": "generation-brasil",
+      "tipo": "curso",
+      "titulo": "Generation Brasil",
+      "descricao": "Programa gratuito de formação em tecnologia para jovens, com bootcamps intensivos e apoio para conseguir o primeiro emprego.",
+      "url": "https://brazil.generation.org",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": true,
+      "roadmaps": [],
+      "etapas": []
+    },
+    {
+      "id": "univesp",
+      "tipo": "curso",
+      "titulo": "Univesp",
+      "descricao": "Universidade pública e gratuita de São Paulo, com graduações semipresenciais em Tecnologia da Informação, Ciência de Dados e Engenharia de Computação.",
+      "url": "https://univesp.br",
+      "modalidade": "hibrido",
+      "estado": "SP",
+      "cidade": null,
+      "gratuito": true,
+      "roadmaps": [],
+      "etapas": []
+    },
+    {
+      "id": "inteli",
+      "tipo": "curso",
+      "titulo": "Inteli",
+      "descricao": "Faculdade de tecnologia em São Paulo com graduações em Ciência da Computação, Engenharia de Software e Sistemas de Informação, com programa de bolsas.",
+      "url": "https://www.inteli.edu.br",
+      "modalidade": "presencial",
+      "estado": "SP",
+      "cidade": "São Paulo",
+      "gratuito": false,
+      "roadmaps": [],
+      "etapas": []
+    },
+    {
+      "id": "instituto-infnet",
+      "tipo": "curso",
+      "titulo": "Instituto Infnet",
+      "descricao": "Faculdade de tecnologia do Rio de Janeiro com graduações, pós-graduações e cursos livres de desenvolvimento, dados e segurança.",
+      "url": "https://www.infnet.edu.br",
+      "modalidade": "presencial",
+      "estado": "RJ",
+      "cidade": "Rio de Janeiro",
+      "gratuito": false,
+      "roadmaps": [],
+      "etapas": []
+    },
+    {
+      "id": "cesar-school",
+      "tipo": "curso",
+      "titulo": "CESAR School",
+      "descricao": "Escola de inovação no Porto Digital, em Recife, com graduações em Ciência da Computação e Design e cursos de especialização.",
+      "url": "https://www.cesar.school",
+      "modalidade": "presencial",
+      "estado": "PE",
+      "cidade": "Recife",
+      "gratuito": false,
+      "roadmaps": [],
+      "etapas": []
+    },
+    {
+      "id": "porto-digital",
+      "tipo": "empresa",
+      "titulo": "Porto Digital",
+      "descricao": "Parque tecnológico no Recife Antigo que reúne centenas de empresas de software e startups; bom ponto de partida para buscar estágio e vagas.",
+      "url": "https://www.portodigital.org",
+      "modalidade": "presencial",
+      "estado": "PE",
+      "cidade": "Recife",
+      "gratuito": null,
+      "roadmaps": [],
+      "etapas": []
+    },
+    {
+      "id": "tecnopuc",
+      "tipo": "empresa",
+      "titulo": "Tecnopuc",
+      "descricao": "Parque científico e tecnológico da PUCRS, em Porto Alegre, com empresas de tecnologia, startups e centros de pesquisa.",
+      "url": "https://tecnopuc.pucrs.br",
+      "modalidade": "presencial",
+      "estado": "RS",
+      "cidade": "Porto Alegre",
+      "gratuito": null,
+      "roadmaps": [],
+      "etapas": []
+    },
+    {
+      "id": "sap-labs-latin-america",
+      "tipo": "empresa",
+      "titulo": "SAP Labs Latin America",
+      "descricao": "Centro de desenvolvimento da SAP em São Leopoldo, com vagas e programas de estágio em engenharia de software.",
+      "url": "https://jobs.sap.com",
+      "modalidade": "hibrido",
+      "estado": "RS",
+      "cidade": "São Leopoldo",
+      "gratuito": null,
+      "roadmaps": [],
+      "etapas": []
+    },
+    {
+      "id": "softplan",
+      "tipo": "empresa",
+      "titulo": "Softplan",
+      "descricao": "Empresa de software de Florianópolis, com produtos para setor público, justiça e construção, que contrata desenvolvedores e estagiários.",
+      "url": "https://www.softplan.com.br",
+      "modalidade": "hibrido",
+      "estado": "SC",
+      "cidade": "Florianópolis",
+      "gratuito": null,
+      "roadmaps": [],
+      "etapas": []
+    },
+    {
+      "id": "rd-station",
+      "tipo": "empresa",
+      "titulo": "RD Station",
+      "descricao": "Empresa de software de marketing e vendas fundada em Florianópolis, hoje parte da TOTVS, com times de produto e engenharia.",
+      "url": "https://www.rdstation.com",
+      "modalidade": "hibrido",
+      "estado": "SC",
+      "cidade": "Florianópolis",
+      "gratuito": null,
+      "roadmaps": [],
+      "etapas": []
+    },
+    {
+      "id": "hotmart",
+      "tipo": "empresa",
+      "titulo": "Hotmart",
+      "descricao": "Plataforma de produtos digitais criada em Belo Horizonte, com times de engenharia, dados e mobile.",
+      "url": "https://hotmart.com",
+      "modalidade": "hibrido",
+      "estado": "MG",
+      "cidade": "Belo Horizonte",
+      "gratuito": null,
+      "roadmaps": [],
+      "etapas": []
+    },
+    {
+      "id": "zup-innovation",
+      "tipo": "empresa",
+      "titulo": "Zup Innovation",
+      "descricao": "Empresa de tecnologia de Uberlândia, do grupo Itaú, com times de engenharia de software e programas de formação de desenvolvedores.",
+      "url": "https://www.zup.com.br",
+      "modalidade": "hibrido",
+      "estado": "MG",
+      "cidade": "Uberlândia",
+      "gratuito": null,
+      "roadmaps": [],
+      "etapas": []
+    },
+    {
+      "id": "ebanx",
+      "tipo": "empresa",
+      "titulo": "EBANX",
+      "descricao": "Fintech de pagamentos de Curitiba, que processa compras internacionais na América Latina e contrata para engenharia e dados.",
+      "url": "https://www.ebanx.com",
+      "modalidade": "hibrido",
+      "estado": "PR",
+      "cidade": "Curitiba",
+      "gratuito": null,
+      "roadmaps": [],
+      "etapas": []
+    },
+    {
+      "id": "serpro",
+      "tipo": "empresa",
+      "titulo": "Serpro",
+      "descricao": "Empresa pública federal de tecnologia, sediada em Brasília, que desenvolve sistemas do governo; a entrada é por concurso público.",
+      "url": "https://www.serpro.gov.br",
+      "modalidade": "presencial",
+      "estado": "DF",
+      "cidade": "Brasília",
+      "gratuito": null,
+      "roadmaps": [],
+      "etapas": []
+    },
+    {
+      "id": "instituto-atlantico",
+      "tipo": "empresa",
+      "titulo": "Instituto Atlântico",
+      "descricao": "Instituto de pesquisa e desenvolvimento em tecnologia de Fortaleza, com projetos de software, inteligência artificial e IoT.",
+      "url": "https://www.atlantico.com.br",
+      "modalidade": "presencial",
+      "estado": "CE",
+      "cidade": "Fortaleza",
+      "gratuito": null,
+      "roadmaps": [],
+      "etapas": []
+    },
+    {
+      "id": "sidia",
+      "tipo": "empresa",
+      "titulo": "Sidia",
+      "descricao": "Instituto de ciência e tecnologia em Manaus, parceiro da Samsung, com projetos de software mobile, IA e realidade aumentada.",
+      "url": "https://www.sidia.com",
+      "modalidade": "presencial",
+      "estado": "AM",
+      "cidade": "Manaus",
+      "gratuito": null,
+      "roadmaps": [
+        "desenvolvedor-mobile"
+      ],
+      "etapas": []
+    },
+    {
+      "id": "totvs",
+      "tipo": "empresa",
+      "titulo": "TOTVS",
+      "descricao": "Maior empresa de software de gestão do Brasil, com sede em São Paulo e vagas de desenvolvimento, dados e infraestrutura.",
+      "url": "https://www.totvs.com",
+      "modalidade": "hibrido",
+      "estado": "SP",
+      "cidade": "São Paulo",
+      "gratuito": null,
+      "roadmaps": [],
+      "etapas": []
+    },
+    {
+      "id": "mercado-livre",
+      "tipo": "empresa",
+      "titulo": "Mercado Livre",
+      "descricao": "Maior empresa de comércio eletrônico da América Latina, com um grande time de tecnologia no escritório de Osasco.",
+      "url": "https://www.mercadolivre.com.br",
+      "modalidade": "hibrido",
+      "estado": "SP",
+      "cidade": "Osasco",
+      "gratuito": null,
+      "roadmaps": [],
+      "etapas": []
+    },
+    {
+      "id": "devopsdays",
+      "tipo": "evento",
+      "titulo": "DevOpsDays",
+      "descricao": "Conferências organizadas pela comunidade em várias cidades do Brasil, sobre cultura DevOps, automação e entrega contínua.",
+      "url": "https://devopsdays.org",
+      "modalidade": "presencial",
+      "estado": null,
+      "cidade": null,
+      "gratuito": null,
+      "roadmaps": [
+        "engenheiro-devops"
+      ],
+      "etapas": []
+    },
+    {
+      "id": "mind-the-sec",
+      "tipo": "evento",
+      "titulo": "Mind The Sec",
+      "descricao": "Conferência de segurança da informação e privacidade em São Paulo, com palestras técnicas e de gestão de riscos.",
+      "url": "https://www.mindthesec.com.br",
+      "modalidade": "presencial",
+      "estado": "SP",
+      "cidade": "São Paulo",
+      "gratuito": null,
+      "roadmaps": [
+        "analista-de-seguranca"
+      ],
+      "etapas": []
+    },
+    {
+      "id": "aws-summit-sao-paulo",
+      "tipo": "evento",
+      "titulo": "AWS Summit São Paulo",
+      "descricao": "Evento anual e gratuito da AWS em São Paulo, com palestras técnicas sobre nuvem, dados, IA e segurança.",
+      "url": "https://aws.amazon.com/pt/events/summits/",
+      "modalidade": "presencial",
+      "estado": "SP",
+      "cidade": "São Paulo",
+      "gratuito": true,
+      "roadmaps": [
+        "engenheiro-devops",
+        "desenvolvedor-backend"
+      ],
+      "etapas": []
+    },
+    {
+      "id": "data-hackers",
+      "tipo": "comunidade",
+      "titulo": "Data Hackers",
+      "descricao": "Uma das maiores comunidades de dados e IA do Brasil, com Slack, podcast, newsletter e pesquisa anual sobre o mercado.",
+      "url": "https://www.datahackers.com.br",
+      "modalidade": "online",
+      "estado": null,
+      "cidade": null,
+      "gratuito": true,
+      "roadmaps": [
+        "analista-de-dados"
+      ],
+      "etapas": [
+        "ad-bi",
+        "ad-ml-projetos"
+      ]
+    },
+    {
+      "id": "womakerscode",
+      "tipo": "comunidade",
+      "titulo": "WoMakersCode",
+      "descricao": "Comunidade que incentiva mulheres na tecnologia, com cursos gratuitos, mentorias e eventos online e presenciais.",
+      "url": "https://womakerscode.org",
+      "modalidade": "hibrido",
+      "estado": null,
+      "cidade": null,
+      "gratuito": true,
+      "roadmaps": [],
+      "etapas": []
+    },
+    {
+      "id": "owasp",
+      "tipo": "comunidade",
+      "titulo": "OWASP",
+      "descricao": "Fundação aberta de segurança de aplicações, autora do OWASP Top 10, com capítulos locais em várias cidades do Brasil.",
+      "url": "https://owasp.org",
+      "modalidade": "hibrido",
+      "estado": null,
+      "cidade": null,
+      "gratuito": true,
+      "roadmaps": [
+        "analista-de-seguranca"
+      ],
+      "etapas": [
+        "fs-integracao-auth",
+        "be-seguranca",
+        "sg-aplicacoes",
+        "sg-governanca"
+      ]
+    },
+    {
+      "id": "cloud-native-community-groups",
+      "tipo": "comunidade",
+      "titulo": "Cloud Native Community Groups",
+      "descricao": "Grupos locais da CNCF, com encontros sobre Kubernetes, containers e observabilidade em várias cidades do Brasil.",
+      "url": "https://community.cncf.io",
+      "modalidade": "hibrido",
+      "estado": null,
+      "cidade": null,
+      "gratuito": true,
+      "roadmaps": [
+        "engenheiro-devops"
+      ],
+      "etapas": [
+        "do-containers",
+        "do-observabilidade"
+      ]
     }
   ]
 }
